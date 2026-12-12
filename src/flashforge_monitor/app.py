@@ -108,7 +108,7 @@ def create_app(config: Config, *, printer: Printer | None = None, oidc: OIDC | N
         name=config.printer_name,
         poll_active=config.poll_active,
         poll_idle=config.poll_idle,
-        can_control=config.can_control and printer.has_credentials,
+        can_control=config.can_control,
         on_event=on_event,
     )
     camera = CameraHub(lambda: printer.default_camera_url)

@@ -137,3 +137,16 @@ async def test_subscribers_get_updates(sim: SimPrinter):
     assert (await queue.get())["online"] is True
     mon.unsubscribe(queue)
     await mon.printer.aclose()
+
+
+async def test_serial_is_read_from_the_printer(sim: SimPrinter):
+    printer = Printer("127.0.0.1", "", CHECK_CODE, tcp_port=sim.tcp_port, api_port=sim.api_port)
+    mon = Monitor(printer, Store(":memory:"), can_control=True)
+    sim.start_print()
+    await mon.poll_once()
+    assert printer.serial == SERIAL
+    await mon.poll_once()  # now the HTTP API is used too
+    assert mon.state["control"] is True and mon.state["fan"] == 100
+    await mon.command("pause")
+    assert sim.status == "PAUSED"
+    await printer.aclose()

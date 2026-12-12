@@ -146,6 +146,8 @@ class Monitor:
             data.update(await self.printer.read_tcp())
         except PrinterError as error:
             errors.append(str(error))
+        if not self.printer.serial and data.get("serial"):
+            self.printer.serial = data["serial"]  # the HTTP API needs it; M115 reports it
         auth_problem = ""
         if self.printer.has_credentials:
             try:
@@ -172,7 +174,7 @@ class Monitor:
             "online": True,
             "phase": phase,
             "name": self.name,
-            "control": self.can_control and not auth_problem,
+            "control": self.can_control and self.printer.has_credentials and not auth_problem,
             "updated": now,
             "message": auth_problem,
             **{k: v for k, v in data.items() if v is not None and k not in {"camera_url", "name"}},
