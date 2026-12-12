@@ -1,0 +1,21 @@
+name: Bug report
+description: Something doesn't work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: What did you expect instead? }
+    validations: { required: true }
+  - type: input
+    id: model
+    attributes: { label: Printer model and firmware, placeholder: "Adventurer 5M, v5.2.0" }
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: flashforge-monitor version or image tag }
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: "`docker logs flashforge-monitor`. Remove your CheckCode, serial number and addresses you don't want public."
+      render: text

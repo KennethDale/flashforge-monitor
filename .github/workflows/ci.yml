@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -e '.[dev]'
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: pyright
+      - run: pytest -q
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax-check the browser code
+        run: |
+          node --check src/flashforge_monitor/static/app.js
+          node --check src/flashforge_monitor/static/sw.js
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t flashforge-monitor:ci .
+      - name: Smoke test the image
+        run: |
+          docker run -d --name ffm -e FFM_PRINTER_HOST=127.0.0.1 -e FFM_AUTH=none -p 8000:8000 flashforge-monitor:ci
+          for i in $(seq 20); do curl -fs localhost:8000/healthz && exit 0; sleep 1; done
+          docker logs ffm; exit 1

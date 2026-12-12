@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1419">
+  <meta name="color-scheme" content="dark light">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="5M">
+  <title>Printer</title>
+  <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">
+  <link rel="icon" href="/static/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <div class="title">
+      <span id="dot" class="dot" aria-hidden="true"></span>
+      <h1 id="name">Printer</h1>
+    </div>
+    <div class="actions">
+      <button id="bell" class="icon" type="button" aria-label="Notifications" hidden title="Notifications"></button>
+      <button id="logout" class="icon" type="button" aria-label="Sign out" hidden title="Sign out"></button>
+    </div>
+  </header>
+
+  <main>
+    <p id="banner" class="banner" role="status" hidden></p>
+
+    <section class="card job" aria-labelledby="job-h">
+      <h2 id="job-h" class="sr">Print job</h2>
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="track" cx="60" cy="60" r="52"></circle>
+          <circle id="arc" class="arc" cx="60" cy="60" r="52"></circle>
+        </svg>
+        <div class="ring-text">
+          <div id="pct" class="pct">–</div>
+          <div id="phase" class="phase">Connecting…</div>
+        </div>
+      </div>
+      <div class="job-info">
+        <div id="file" class="file"></div>
+        <dl class="facts">
+          <div><dt>Remaining</dt><dd id="remaining">–</dd></div>
+          <div><dt>Done at</dt><dd id="eta">–</dd></div>
+          <div><dt>Elapsed</dt><dd id="elapsed">–</dd></div>
+          <div><dt>Layer</dt><dd id="layer">–</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="card" id="controls" hidden>
+      <h2 class="sr">Controls</h2>
+      <div class="buttons">
+        <button id="pause" type="button" hidden>Pause</button>
+        <button id="resume" type="button" hidden>Resume</button>
+        <button id="cancel" type="button" class="danger" hidden>Cancel print</button>
+        <button id="light" type="button" aria-pressed="false">Light</button>
+      </div>
+      <p id="control-error" class="error" role="alert" hidden></p>
+    </section>
+
+    <section class="card temps" aria-labelledby="temps-h">
+      <h2 id="temps-h">Temperatures</h2>
+      <div class="readouts">
+        <div><span class="label">Nozzle</span><span id="nozzle" class="value">–</span><span id="nozzle-t" class="target"></span></div>
+        <div><span class="label">Bed</span><span id="bed" class="value">–</span><span id="bed-t" class="target"></span></div>
+      </div>
+      <canvas id="chart" width="600" height="180" role="img" aria-label="Temperature history, last 30 minutes"></canvas>
+    </section>
+
+    <section class="card camera" aria-labelledby="cam-h">
+      <h2 id="cam-h">Camera</h2>
+      <div class="cam-box">
+        <img id="cam" alt="Live view from the printer camera" hidden>
+        <button id="cam-toggle" type="button">Show camera</button>
+      </div>
+      <p id="cam-error" class="error" role="alert" hidden></p>
+    </section>
+
+    <section class="card history" aria-labelledby="hist-h">
+      <h2 id="hist-h">History</h2>
+      <ul id="history" class="list"><li class="muted">Nothing yet.</li></ul>
+    </section>
+
+    <footer><span id="user"></span> <span id="updated"></span></footer>
+  </main>
+
+  <dialog id="confirm">
+    <form method="dialog">
+      <h3>Cancel this print?</h3>
+      <p>The print stops and cannot be resumed.</p>
+      <div class="buttons">
+        <button value="no" type="submit">Keep printing</button>
+        <button value="yes" type="submit" class="danger">Cancel print</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

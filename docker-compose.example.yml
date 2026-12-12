@@ -1,0 +1,23 @@
+# Example deployment. Copy this file and .env.example to a folder of your own, then:
+#   cp .env.example .env && chmod 600 .env && $EDITOR .env
+#   docker compose -f docker-compose.example.yml up -d
+name: flashforge-monitor
+
+services:
+  monitor:
+    image: ghcr.io/kennethdale/flashforge-monitor:latest
+    container_name: flashforge-monitor
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./data:/data
+    ports:
+      - "127.0.0.1:8000:8000" # put a reverse proxy or tunnel in front of this
+    user: "10001:10001"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL

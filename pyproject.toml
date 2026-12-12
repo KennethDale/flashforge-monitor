@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "flashforge-monitor"
+version = "0.1.0"
+description = "Self-hosted web and phone (PWA) monitor and remote for the FlashForge Adventurer 5M"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "Kenneth Dale" }]
+keywords = ["flashforge", "adventurer-5m", "3d-printing", "monitor", "pwa"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Printing",
+  "Framework :: FastAPI",
+]
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+  "httpx>=0.27",
+  "itsdangerous>=2.2",
+  "pywebpush>=2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.6", "pyright>=1.1.380"]
+
+[project.scripts]
+flashforge-monitor = "flashforge_monitor.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/flashforge_monitor"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC", "S"]
+ignore = ["S101", "S104", "E501", "ASYNC109"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+"src/flashforge_monitor/simulator.py" = ["S"]
+
+[tool.pyright]
+include = ["src", "tests"]
+pythonVersion = "3.11"
+typeCheckingMode = "basic"
+venvPath = "."
+venv = ".venv"
