@@ -24,7 +24,7 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
       - run: pyright
-      - run: pytest -q
+      - run: pytest -v
 
   frontend:
     runs-on: ubuntu-latest
