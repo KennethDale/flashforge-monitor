@@ -137,7 +137,8 @@ class Monitor:
                 delay = max(delay, 5.0)
             self._wake.clear()
             with contextlib.suppress(TimeoutError):
-                await asyncio.wait_for(self._wake.wait(), delay)
+                async with asyncio.timeout(delay):
+                    await self._wake.wait()
 
     async def poll_once(self) -> None:
         data: dict[str, Any] = {}

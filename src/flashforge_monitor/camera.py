@@ -108,7 +108,8 @@ class CameraHub:
         try:
             async with self._cond:
                 with contextlib.suppress(TimeoutError):
-                    await asyncio.wait_for(self._cond.wait_for(lambda: self._frame is not None), timeout)
+                    async with asyncio.timeout(timeout):
+                        await self._cond.wait_for(lambda: self._frame is not None)
             return self._frame
         finally:
             self._release()
@@ -121,7 +122,8 @@ class CameraHub:
             while True:
                 async with self._cond:
                     try:
-                        await asyncio.wait_for(self._cond.wait_for(lambda last=seen: self._seq != last), 15.0)
+                        async with asyncio.timeout(15.0):
+                            await self._cond.wait_for(lambda last=seen: self._seq != last)
                     except TimeoutError:
                         if not self.error:
                             continue

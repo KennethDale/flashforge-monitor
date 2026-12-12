@@ -252,7 +252,8 @@ def create_app(config: Config, *, printer: Printer | None = None, oidc: OIDC | N
             try:
                 while True:
                     try:
-                        snap = await asyncio.wait_for(queue.get(), 20)
+                        async with asyncio.timeout(20):
+                            snap = await queue.get()
                     except TimeoutError:
                         if await request.is_disconnected():
                             return

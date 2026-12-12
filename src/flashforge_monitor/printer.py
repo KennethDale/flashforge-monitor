@@ -30,7 +30,8 @@ class PrinterRejected(PrinterError):
 
 async def _read_reply(reader: asyncio.StreamReader, timeout: float) -> str:
     try:
-        raw = await asyncio.wait_for(reader.readuntil(TERMINATOR), timeout)
+        async with asyncio.timeout(timeout):
+            raw = await reader.readuntil(TERMINATOR)
     except (TimeoutError, asyncio.IncompleteReadError, asyncio.LimitOverrunError, OSError) as error:
         raise PrinterError("The printer did not answer.") from error
     return raw.decode("utf-8", "replace")
@@ -42,7 +43,8 @@ async def tcp_session(host: str, port: int, commands: list[str], timeout: float 
     The printer allows one control session at a time, so this always releases it (``~M602``).
     """
     try:
-        reader, writer = await asyncio.wait_for(asyncio.open_connection(host, port), timeout)
+        async with asyncio.timeout(timeout):
+            reader, writer = await asyncio.open_connection(host, port)
     except (TimeoutError, OSError) as error:
         raise PrinterError(f"Could not connect to {host}:{port}.") from error
     replies: dict[str, str] = {}
