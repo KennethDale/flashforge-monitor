@@ -111,8 +111,7 @@ removed user loses access within a week. `FFM_AUTH=none` turns login off; use it
 
 ## OrcaSlicer tab
 
-[`plugins/orca`](plugins/orca/README.md) is an OrcaSlicer 2.5+ plugin. It fills OrcaSlicer's **Device** tab (and adds an
-**Adventurer 5M** tab) with the same status, camera and controls, talking to the printer directly. No server is needed:
+[`plugins/orca`](plugins/orca/README.md) is an OrcaSlicer 2.5+ plugin. It fills OrcaSlicer's **Device** tab with the same status, camera and controls, talking to the printer directly. No server is needed:
 
 ```sh
 python plugins/orca/build.py --install   # then restart OrcaSlicer
