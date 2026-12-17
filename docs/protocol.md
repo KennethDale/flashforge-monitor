@@ -32,3 +32,18 @@ means wrong serial ("SN is different") or wrong CheckCode ("Access code is diffe
 `GET /?action=stream` returns an MJPEG stream (`multipart/x-mixed-replace`). The printer handles few simultaneous
 viewers, so the app opens one upstream connection and fans the frames out to every browser. It closes the stream a
 few seconds after the last viewer leaves. The stream is only served while the printer's camera is active.
+
+## UDP discovery
+
+Send any datagram (one zero byte works) to multicast `225.0.0.9:19000` or broadcast port `48899`. Each printer
+answers from its own address with 320 bytes (checked on firmware 5.2.0; `discovery.py` decodes it):
+
+| Offset | Size | Content |
+|---|---|---|
+| 0 | 128 | Machine name, NUL padded (defaults to the serial number) |
+| 132 | 2 | TCP control port, big endian (8899) |
+| 142 | 2 | HTTP API port, big endian (8898) |
+| 146 | 128 | Serial number, NUL padded |
+| 280 | 16 | Firmware version, NUL padded |
+
+The other bytes are constant on our printer and not decoded.

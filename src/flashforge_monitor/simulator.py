@@ -8,6 +8,7 @@ from __future__ import annotations
 import asyncio
 import base64
 import json
+import struct
 import time
 from pathlib import Path
 from typing import Any
@@ -87,7 +88,8 @@ class SimPrinter:
         self.tcp_sessions = 0
         self._last = time.monotonic()
         self._servers: list[asyncio.Server] = []
-        self.tcp_port = self.api_port = self.camera_port = 0
+        self.tcp_port = self.api_port = self.camera_port = self.discovery_port = 0
+        self._discovery: asyncio.DatagramTransport | None = None
 
     # --- simulation ---------------------------------------------------------------------------
     def start_print(self, file: str = "benchy.gcode") -> None:
@@ -236,6 +238,17 @@ class SimPrinter:
         finally:
             writer.close()
 
+    # --- UDP discovery ------------------------------------------------------------------------
+    def discovery_reply(self) -> bytes:
+        """The 320-byte answer to a discovery probe (layout in ``discovery.py``)."""
+        reply = bytearray(320)
+        reply[0:128] = self.serial.encode().ljust(128, b"\x00")
+        reply[132:134] = struct.pack(">H", self.tcp_port)
+        reply[142:144] = struct.pack(">H", self.api_port)
+        reply[146:274] = self.serial.encode().ljust(128, b"\x00")
+        reply[280:296] = b"5.2.0".ljust(16, b"\x00")
+        return bytes(reply)
+
     # --- lifecycle ----------------------------------------------------------------------------
     async def start(self, host: str = "127.0.0.1", tcp: int = 0, api: int = 0, camera: int = 0) -> SimPrinter:
         servers = [
@@ -245,9 +258,23 @@ class SimPrinter:
         ]
         self._servers = servers
         self.tcp_port, self.api_port, self.camera_port = (s.sockets[0].getsockname()[1] for s in servers)
+        sim = self
+
+        class Responder(asyncio.DatagramProtocol):
+            def connection_made(self, transport: asyncio.BaseTransport) -> None:
+                self.transport = transport
+
+            def datagram_received(self, data: bytes, addr: tuple[str, int]) -> None:
+                self.transport.sendto(sim.discovery_reply(), addr)  # type: ignore[attr-defined]
+
+        loop = asyncio.get_running_loop()
+        self._discovery, _ = await loop.create_datagram_endpoint(Responder, local_addr=(host, 0))
+        self.discovery_port = self._discovery.get_extra_info("sockname")[1]
         return self
 
     async def stop(self) -> None:
+        if self._discovery:
+            self._discovery.close()
         for server in self._servers:
             server.close()
             await server.wait_closed()
