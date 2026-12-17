@@ -10,10 +10,9 @@ from pathlib import Path
 from typing import Any
 
 from cryptography.hazmat.primitives import serialization
+from flashforge_core.store import Store
 from py_vapid import Vapid01
 from pywebpush import WebPushException, webpush
-
-from .store import Store
 
 log = logging.getLogger("flashforge_monitor.push")
 

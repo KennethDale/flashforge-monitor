@@ -1,7 +1,8 @@
 import asyncio
 
+from flashforge_core.simulator import FRAME, SimPrinter
+
 from flashforge_monitor.camera import BOUNDARY, CameraHub, split_frames
-from flashforge_monitor.simulator import FRAME, SimPrinter
 
 
 def test_split_frames_keeps_partial():

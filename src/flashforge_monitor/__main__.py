@@ -21,7 +21,7 @@ def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
     if args.demo:
-        from .simulator import start_demo
+        from .demo import start_demo
 
         config = start_demo()
     else:

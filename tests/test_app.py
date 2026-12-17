@@ -8,11 +8,11 @@ from urllib.parse import parse_qs, urlparse
 import httpx
 import pytest
 from fastapi import FastAPI
+from flashforge_core.simulator import FRAME, SimPrinter
 
 from flashforge_monitor.app import create_app
 from flashforge_monitor.auth import OIDC
 from flashforge_monitor.config import Config, ConfigError
-from flashforge_monitor.simulator import FRAME, SimPrinter
 
 H = {"X-Requested-With": "ffm"}
 

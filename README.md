@@ -1,6 +1,6 @@
 # FlashForge Monitor
 
-[![CI](https://github.com/KennethDale/flashforge-monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/KennethDale/flashforge-monitor/actions/workflows/ci.yml)
+[![CI](https://github.com/KennethDale/flashforge-web-monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/KennethDale/flashforge-web-monitor/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 A small self-hosted web app for watching and controlling a **FlashForge Adventurer 5M** from your phone
@@ -25,7 +25,7 @@ or any browser, from anywhere. Install it to your home screen and it behaves lik
 
 It talks to the printer over your LAN. The protocol notes are based on
 [UshMask/flashforge-device-tab](https://github.com/UshMask/flashforge-device-tab) and are in
-[docs/protocol.md](docs/protocol.md).
+[docs/protocol.md](https://github.com/KennethDale/flashforge-core/blob/main/docs/protocol.md) in flashforge-core.
 
 ## Try it in one minute (no printer needed)
 
@@ -49,8 +49,8 @@ You need:
 
 ```sh
 mkdir flashforge-monitor && cd flashforge-monitor
-curl -O https://raw.githubusercontent.com/KennethDale/flashforge-monitor/main/docker-compose.example.yml
-curl -o .env https://raw.githubusercontent.com/KennethDale/flashforge-monitor/main/.env.example
+curl -O https://raw.githubusercontent.com/KennethDale/flashforge-web-monitor/main/docker-compose.example.yml
+curl -o .env https://raw.githubusercontent.com/KennethDale/flashforge-web-monitor/main/.env.example
 chmod 600 .env && $EDITOR .env
 docker compose -f docker-compose.example.yml up -d
 ```
@@ -111,18 +111,10 @@ removed user loses access within a week. `FFM_AUTH=none` turns login off; use it
 
 ## OrcaSlicer Device tab
 
-[`plugins/orca`](plugins/orca/README.md) is an OrcaSlicer 2.5+ plugin. It fills OrcaSlicer's **Device** tab, which is otherwise
-blank for FlashForge printers, with the same status, camera and controls. It talks to the printer directly and finds it
-on the network by itself, so no server is needed:
-
-```sh
-python plugins/orca/build.py --install   # then restart OrcaSlicer and enable the plugin under File → Plugins
-```
-
-![The Device tab in OrcaSlicer](docs/orca-device-tab.png)
-
-The printer preset also needs one line, `"print_host_webui": "http://127.0.0.1:18898/"`. See the
-[plugin README](plugins/orca/README.md) for that and for the setup steps.
+[flashforge-orca-plugin](https://github.com/KennethDale/flashforge-orca-plugin) is an OrcaSlicer 2.5+ plugin that fills
+OrcaSlicer's **Device** tab, which is otherwise blank for FlashForge printers, with the same status, camera and
+controls. It talks to the printer directly, so it doesn't need this app. It lives in its own repository, and shares its
+printer code with this app through [flashforge-core](https://github.com/KennethDale/flashforge-core).
 
 ## Development
 
@@ -133,7 +125,7 @@ ruff check . && ruff format --check . && pyright && pytest
 flashforge-monitor --demo
 ```
 
-The test suite runs against a simulated printer ([`simulator.py`](src/flashforge_monitor/simulator.py)) that
+The test suite runs against a simulated printer ([`simulator.py`](https://github.com/KennethDale/flashforge-core/blob/main/src/flashforge_core/simulator.py) in flashforge-core) that
 speaks the same TCP, HTTP and camera protocols. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Only the Adventurer 5M has been tried against real hardware. Other FlashForge models (5M Pro, AD5X) use similar

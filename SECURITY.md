@@ -3,7 +3,7 @@
 ## Reporting
 
 Please report vulnerabilities privately through
-[GitHub security advisories](https://github.com/KennethDale/flashforge-monitor/security/advisories/new),
+[GitHub security advisories](https://github.com/KennethDale/flashforge-web-monitor/security/advisories/new),
 not in public issues.
 
 ## Model

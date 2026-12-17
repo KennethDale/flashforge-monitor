@@ -16,8 +16,9 @@ ruff check . && ruff format --check . && pyright && pytest
 node --check src/flashforge_monitor/static/app.js
 ```
 
-- No real printer is needed: tests use the simulator in `src/flashforge_monitor/simulator.py`. If you add
-  protocol behaviour, teach the simulator about it and test against that.
+- No real printer is needed: tests use the simulator in [flashforge-core](https://github.com/KennethDale/flashforge-core)
+  (`flashforge_core.simulator`). Protocol behaviour (printer client, polling, discovery, the simulator) lives there;
+  send those changes to that repository.
 - Try the UI with `flashforge-monitor --demo`.
 - The front end is plain JavaScript and CSS with no build step, and a strict Content-Security-Policy (no inline
   scripts or styles). Keep it that way.

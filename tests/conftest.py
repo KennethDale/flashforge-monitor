@@ -4,9 +4,9 @@ from collections.abc import AsyncIterator
 from pathlib import Path
 
 import pytest
+from flashforge_core.simulator import CHECK_CODE, SERIAL, SimPrinter
 
 from flashforge_monitor.config import Config
-from flashforge_monitor.simulator import CHECK_CODE, SERIAL, SimPrinter
 
 
 @pytest.fixture

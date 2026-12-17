@@ -1,5 +1,7 @@
 FROM python:3.12-slim AS build
 WORKDIR /src
+RUN apt-get update && apt-get install -y --no-install-recommends git \
+ && rm -rf /var/lib/apt/lists/*
 COPY pyproject.toml README.md LICENSE ./
 COPY src ./src
 RUN pip install --no-cache-dir --prefix=/install .
@@ -9,7 +11,7 @@ ARG VERSION=dev
 ARG REVISION=unknown
 LABEL org.opencontainers.image.title="flashforge-monitor" \
       org.opencontainers.image.description="Self-hosted web and phone monitor for the FlashForge Adventurer 5M" \
-      org.opencontainers.image.source="https://github.com/KennethDale/flashforge-monitor" \
+      org.opencontainers.image.source="https://github.com/KennethDale/flashforge-web-monitor" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.revision="${REVISION}"
