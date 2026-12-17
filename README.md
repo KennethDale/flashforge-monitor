@@ -109,13 +109,18 @@ removed user loses access within a week. `FFM_AUTH=none` turns login off; use it
   off untrusted networks. This app is the only thing that should be talking to it.
 - The CheckCode lives in `.env`, never in the data folder or the image.
 
-## OrcaSlicer tab
+## OrcaSlicer Device tab
 
-[`plugins/orca`](plugins/orca/README.md) is an OrcaSlicer 2.5+ plugin. It fills OrcaSlicer's **Device** tab with the same status, camera and controls, talking to the printer directly. No server is needed:
+[`plugins/orca`](plugins/orca/README.md) is an OrcaSlicer 2.5+ plugin. It fills OrcaSlicer's **Device** tab, which is otherwise
+blank for FlashForge printers, with the same status, camera and controls. It talks to the printer directly and finds it
+on the network by itself, so no server is needed:
 
 ```sh
-python plugins/orca/build.py --install   # then restart OrcaSlicer
+python plugins/orca/build.py --install   # then restart OrcaSlicer and enable the plugin under Plugins
 ```
+
+The printer preset also needs one line, `"print_host_webui": "http://127.0.0.1:18898/"`. See the
+[plugin README](plugins/orca/README.md) for that and for the setup steps.
 
 ## Development
 
