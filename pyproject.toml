@@ -54,7 +54,7 @@ ignore = ["S101", "S104", "E501", "ASYNC109"]
 "src/flashforge_monitor/simulator.py" = ["S"]
 
 [tool.pyright]
-include = ["src", "tests"]
+include = ["src", "tests", "plugins"]
 pythonVersion = "3.11"
 typeCheckingMode = "basic"
 venvPath = "."
