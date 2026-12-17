@@ -116,8 +116,10 @@ blank for FlashForge printers, with the same status, camera and controls. It tal
 on the network by itself, so no server is needed:
 
 ```sh
-python plugins/orca/build.py --install   # then restart OrcaSlicer and enable the plugin under Plugins
+python plugins/orca/build.py --install   # then restart OrcaSlicer and enable the plugin under File → Plugins
 ```
+
+![The Device tab in OrcaSlicer](docs/orca-device-tab.png)
 
 The printer preset also needs one line, `"print_host_webui": "http://127.0.0.1:18898/"`. See the
 [plugin README](plugins/orca/README.md) for that and for the setup steps.
