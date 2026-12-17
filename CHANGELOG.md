@@ -2,8 +2,10 @@
 
 ## Unreleased
 
-OrcaSlicer plugin (`plugins/orca`): an Adventurer 5M tab inside OrcaSlicer 2.5+ with status,
-temperatures, camera, controls, notifications and history, talking to the printer directly.
+OrcaSlicer plugin (`plugins/orca`) for OrcaSlicer 2.5+. It fills the Device tab, through a page it
+serves on 127.0.0.1:18898, and adds its own Adventurer 5M tab. Both show status, temperatures, camera,
+controls, notifications and history, talking to the printer directly. Enter the CheckCode right in
+the warning bar.
 
 ## 0.1.0
 
